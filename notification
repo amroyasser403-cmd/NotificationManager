@@ -1,0 +1,121 @@
+#include <iostream> 
+using namespace std;
+class User 
+{
+    public:
+   string name;
+   int type;
+   void setUser(string n, int t)
+   {
+    name =n;
+    type =t;
+   }
+   void printinfo()
+   {
+    cout <<"user name is "<<name<<" and its type is "<<type<<endl;
+   }
+};
+
+class NotSender
+{
+    public:
+   void send(User *u)
+   {
+    if(u->type==1)
+    {
+        cout <<u->name <<" check your mail !\n";
+    }
+    else if(u->type==2)
+    {
+        cout <<u->name <<" check your SMS !\n";
+    }
+    else
+    {
+        cout <<"strsnge notification!\n";
+    }
+
+
+   }
+
+};
+
+class manageer
+{
+    private:
+    int count;
+    User users[10];
+
+    public:
+  manageer(){
+   count =0;
+  }
+  void adduser(string name , int type)
+  {
+    users[count].setUser(name,type);
+    count++;
+  }
+  void notifyall()
+  {
+    NotSender sender;
+    for(int i=0;i<count;i++)
+    {
+        sender.send(&users[i]);
+    }
+  }
+
+  void print()
+  {
+    
+    for(int i=0;i<count;i++)
+    {
+        users[i].printinfo();
+    }
+  }
+
+};
+
+int main()
+{
+    manageer m;
+    int n;
+    
+    cout <<"please chose the operation :\n";
+    cout <<"1-add user\n";
+    cout <<"2-notify All users\n";
+    cout <<"3-print the data\n";
+    cout <<"4-Exit\n";
+    
+    while(true)
+    {
+        cout<<"please enter the operation (1,2,3,4)\n";
+        cin >>n;
+    switch(n)
+    {
+     case 1:
+     {
+     int tt;
+     string mm;
+     cout<<"please enter the name :\n";
+     cin>>mm;
+     cout <<"enter the type os message 1->mail | 2->SMS\n";
+     cin>>tt;
+     m.adduser(mm,tt);
+     break;
+     }
+     case 2:
+     m.notifyall();
+     break;
+     case 3:
+     m.print();
+     break;
+     case 4:
+     cout<<"Thank you\n";
+     return 0;
+     default:
+     cout<<"wrong operation!!!\n";
+    }
+    
+    }
+
+    return 0;
+}
